@@ -2,8 +2,7 @@
 # runs on every PR; CodeQL, bandit and the dependency audits are skipped for PRs
 # that only touch docs/, mobile/ or Markdown (see the `changes` job).
 #
-# Complements the CodeRabbit + Greptile app reviews (which fire on PR creation)
-# with deterministic checks:
+# Deterministic checks:
 #   • gitleaks   — secret scanning. HARD FAIL: a leaked credential fails CI
 #                  (not a required check; treat a red run as a merge blocker).
 #   • CodeQL     — Python + JS/TS SAST. Results land in the Security tab.

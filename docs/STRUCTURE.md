@@ -19,7 +19,6 @@ VoiceStudio/
 ├── bun.lock                     ⟵ JS lockfile — repo-root, covers the electron/ workspace
 ├── flake.nix, flake.lock        ⟵ community Nix dev shells + NixOS FHS env (docs/install/nix.md)
 │
-├── .coderabbit.yaml / greptile.json   ⟵ bot-review setup; CLAUDE.md supplies both rule sets
 ├── skills-lock.json             ⟵ records the origin and digest of each .agents/skills/ copy
 ├── .gitleaks.toml               ⟵ repository secret-detection policy
 ├── .gitmodules                  ⟵ registers omnivoice-gallery
@@ -126,7 +125,7 @@ VoiceStudio/
 │
 ├── .github/workflows/           ⟵ ci, electron-build, electron-release, docker, security,
 │                                   docs-drift, evals, install-smoke, build-omnivoice-tts,
-│                                   cla, commit-identity, cosyvoice-dependencies
+│                                   cosyvoice-dependencies
 └── .git/
 ```
 

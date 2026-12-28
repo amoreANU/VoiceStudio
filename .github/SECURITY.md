@@ -65,9 +65,6 @@ Every pull request and push to `main` runs [`.github/workflows/security.yml`](wo
 - **bandit** — Python static analysis → Security tab
 - **pip-audit** / **bun audit** — dependency advisory checks (reporting)
 
-Pull requests are additionally reviewed by the **CodeRabbit** and **Greptile**
-GitHub Apps on creation.
-
 ## Source archives
 
 GitHub source ZIPs and tarballs omit `tests/test_scam_guard.py` through

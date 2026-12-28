@@ -38,7 +38,7 @@ When maintaining debpalash/VoiceStudio, consult its current rules rather than ol
 - Electron development and packaging: `electron/README.md`, `electron/package.json`, and `.github/workflows/`.
 - Backend contracts: running `/openapi.json`, `backend/api/`, and targeted tests.
 - Release channels and version ownership: `docs/RELEASING.md` and CLAUDE.md. Never infer a version bump from a fix request.
-- Read CodeRabbit/Greptile findings and required CI before merging. Follow main's post-merge CI.
+- Read required CI before merging. Follow main's post-merge CI.
 - Preserve local-first behavior, cross-platform behavior, model-install consent, synthetic-audio marking, and localization requirements.
 
 ## Current development commands

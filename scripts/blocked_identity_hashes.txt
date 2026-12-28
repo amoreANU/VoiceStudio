@@ -1,5 +1,5 @@
 # SHA-256 digests of commit emails that must never appear in this repo's history.
-# Read by scripts/check_commit_identities.py (CI job: commit-identity).
+# Read by scripts/check_commit_identities.py.
 #
 # Only digests live here so the blocked addresses are not republished. To add
 # one, normalise the address (trim + lowercase), hash it, and append the digest

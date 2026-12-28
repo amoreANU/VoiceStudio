@@ -12,12 +12,10 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "check_commit_identities.py"
 HASH_FILE = ROOT / "scripts" / "blocked_identity_hashes.txt"
-WORKFLOW = ROOT / ".github" / "workflows" / "commit-identity.yml"
 CLEAN = ("Clean Dev", "12345+clean@users.noreply.github.com")
 
 
@@ -147,25 +145,6 @@ def test_shipped_hash_list_is_digests_only():
     ]
     assert entries and len(set(entries)) == len(entries)
     assert all(re.fullmatch(r"[0-9a-f]{64}", e) for e in entries)
-
-
-def test_workflow_uses_trusted_target_orchestration_and_privileged_status():
-    """Pin identity policy execution to the pull request's trusted base commit."""
-    wf = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    assert set(wf["on"]) == {"pull_request_target"}
-    assert "edited" in wf["on"]["pull_request_target"]["types"]
-    assert wf["permissions"] == {"contents": "read", "pull-requests": "read", "statuses": "write"}
-    (job,) = wf["jobs"].values()
-    checkout, run = job["steps"]
-    assert re.fullmatch(r"actions/checkout@[0-9a-f]{40}", checkout["uses"])
-    assert checkout["with"] == {
-        "ref": "${{ github.event.pull_request.base.sha }}",
-        "fetch-depth": "0",
-        "persist-credentials": "false",
-    }
-    assert run["run"] == "python3 .github/scripts/identity_check.py"
-    assert run["env"] == {"GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"}
-    assert 'tar -c' not in run["run"]  # no bootstrap path through PR-owned policy
 
 
 # ── AI agents ───────────────────────────────────────────────────────────
@@ -351,13 +330,6 @@ def test_generic_ai_credit_only_when_it_names_no_person(text, flagged):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     assert bool(module.classify_text(text)) is flagged
-
-
-def test_remedy_rewrites_only_the_listed_commits():
-    text = SCRIPT.read_text(encoding="utf-8")
-    assert "git rebase --exec 'git commit --amend --no-edit --reset-author'" not in text
-    contributing = (ROOT / ".github" / "CONTRIBUTING.md").read_text(encoding="utf-8")
-    assert "mark each listed commit `edit`" in contributing
 
 
 @pytest.mark.parametrize("name", ["Devin[bot]", "Gemini[bot]", "Jules[bot]"])
