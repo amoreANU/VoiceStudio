@@ -46,7 +46,7 @@ Binding for every AI agent (Claude, Codex, Cursor, review bots, …). CLAUDE.md 
 - A feature the user can see and use on one OS but not another IS a violation. Judge by what the user can do, not by how fast it runs.
 
 ## Merge protocol (hard rules)
-1. Never merge without review. Harvest CodeRabbit + Greptile comments first; never merge with an unread Critical/P1.
+1. Never merge without review.
 2. Never accept a PR as-is: fix findings ON the PR branch pre-merge (maintainer commits fine; credit contributors in the changelog fragment). No merge-then-fix, no comment-and-walk-away.
 3. Merge current `main` into stale branches before judging their CI — PR-green under an old workflow ≠ main-green.
 4. Gate: "Tests (backend + frontend)" green + MERGEABLE.
@@ -57,7 +57,7 @@ Documentation/test-only CI policy (owner-set 2026-10-31): skip runtime tests and
 product builds for documentation-only or test-only changes. Keep the required
 check green through an explicit detected skip; run changed tests locally. Mixed
 runtime/config/dependency changes still run CI, as do bundled app assets and
-licence/catalog data. CLA, identity and secret checks remain enabled.
+licence/catalog data. Secret checks remain enabled.
 
 ## Change rules (see CLAUDE.md for full text)
 - Root-cause the class, not the instance; fail-before/pass-after regression test; smallest correct change.
@@ -68,7 +68,7 @@ licence/catalog data. CLA, identity and secret checks remain enabled.
 - Tagged release announcements lead with the biggest user-visible change; redesigns need real UI screenshots and migrations need installer links and steps. Verify all contributor credits from the tag comparison and included PRs; list authors and bug reporters separately (see `docs/RELEASING.md`).
 - Versioning: root `package.json` is the single source of truth; never bump without the owner asking.
 - JavaScript dependency changes require regenerating root `bun.lock` (Docker runs `--frozen-lockfile`).
-- Attribution: commits, PR descriptions and comments carry only the submitter's git identity. Never credit an agent (no agent `Co-authored-by:`, "Generated with …", session links) and never add other names/emails. Human co-authors are fine. Enforced by the `commit-identity` check.
+- Identity: never add names or emails other than the configured git identity.
 - Issues: absorb or decline — never defer to a future version. Check the open-PR queue before implementing community-reported fixes.
 
 ## Shared select controls

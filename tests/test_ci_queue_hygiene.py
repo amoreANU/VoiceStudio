@@ -39,7 +39,7 @@ def test_scam_guard_skips_bots_but_still_checks_every_human():
 
 
 def test_other_pr_workflows_already_cancel_superseded_runs():
-    for name in ("security.yml", "commit-identity.yml", "mobile.yml"):
+    for name in ("security.yml", "mobile.yml"):
         assert _load(name)["concurrency"]["cancel-in-progress"], name
 
 

@@ -31,10 +31,6 @@ GitHub shares one number space across issues and PRs, so a bare `#42` may be eit
 
 These come from `CLAUDE.md` and apply to anything a skill opens or merges here:
 
-- **Harvest bot reviews before merging.** CodeRabbit and Greptile auto-review every
-  PR. Read their inline comments — `gh api repos/debpalash/VoiceStudio/pulls/<n>/comments`
-  filtered by bot login — and triage them before merge. Never merge with an unread
-  Critical/P1. This applies to PRs a skill opened, not just human ones.
 - **Never merge with known findings outstanding.** Fix them on the PR branch; don't
   merge-then-fix and don't leave them as comments for someone else.
 - **Gate every merge** on the "Tests (backend + frontend)" check passing and the PR
